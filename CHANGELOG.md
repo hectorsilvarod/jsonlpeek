@@ -11,3 +11,5 @@ All notable changes to this project will be documented in this file.
 - `jsonlpeek diff`: schema drift detection, numeric mean/p95 delta summaries, categorical/level distribution shifts, and optional `--key` record-level comparison.
 - `jsonlpeek html`: zero-network, single-file self-contained interactive HTML report with inline SVG timeline histogram, severity bars, live search, column sorting, pagination, table/card views, schema tab, JSON inspector drawer, light/dark toggle, and XSS-safe embedding.
 - Zero external runtime dependencies; Python 3.9+ standard library only.
+- Terminal demo GIF, HTML report screenshot, and a comparison with related tools in the README.
+- Installable source distribution and universal wheel attached to the first GitHub Release.

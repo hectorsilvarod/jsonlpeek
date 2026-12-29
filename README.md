@@ -1,6 +1,12 @@
 # jsonlpeek
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)](pyproject.toml)
+[![Zero dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen)](pyproject.toml)
+
 **Zero-dependency CLI to inspect, query, diff, and export JSONL/NDJSON files to self-contained interactive HTML reports.**
+
+![Terminal demo: summarizing JSONL with stats, filtering errors with query --where, and exporting an HTML report](docs/assets/demo.gif)
 
 Working with structured logs, AI agent transcripts, LLM eval runs, or streaming API exports? `jsonlpeek` turns raw `.jsonl`, `.ndjson`, `.jsonl.gz`, or piped stdin into fast terminal summaries, clean filtered output, side-by-side diffs, or a **single offline HTML file** you can double-click or upload as a CI artifact.
 
@@ -11,19 +17,59 @@ Working with structured logs, AI agent transcripts, LLM eval runs, or streaming 
 
 ---
 
+## Why jsonlpeek?
+
+jq, VisiData, lnav, and DuckDB are all capable tools, and each is better than jsonlpeek at some jobs. jsonlpeek is a small, focused option for getting from a JSONL file to a summary, a comparison, or a report you can hand to someone else.
+
+Use **jsonlpeek** when you want to:
+
+- **Run without installing packages.** If Python 3.9+ is available, a downloaded copy runs directly with `PYTHONPATH=src python3 -m jsonlpeek`. There are no third-party dependencies.
+- **Share one offline HTML file.** Send a self-contained, interactive report that the recipient can open by double-clicking, with no server or internet connection needed.
+- **Diff two runs.** Compare schema changes, category counts, and numeric shifts in one command, and use `--key` to see which individual records changed.
+- **Inspect AI agent or LLM eval logs.** Check failed outcomes, token counts, scores, and latency, then compare a baseline run with a candidate run before and after a prompt or model change.
+
+| Tool | Best at | Choose it instead when… |
+| --- | --- | --- |
+| [jq](https://jqlang.org/) | A lightweight, dependency-free command-line processor that reads a stream of JSON values and filters, slices, maps, and transforms them with its own language. | You need to reshape JSON, build complex pipelines, or use a single binary that doesn't require Python. |
+| [VisiData](https://www.visidata.org/) | An interactive, spreadsheet-like terminal tool for exploring, cleaning, and editing tabular data across many formats. It supports joins, frequency and pivot tables, and HTML export. | You want to explore or edit data interactively, work with formats other than JSONL, or browse millions of rows. VisiData can also export tables to HTML and find rows that differ between sheets. |
+| [lnav](https://lnav.org/) | A terminal log viewer that merges files by time, follows new log entries, pretty-prints JSON lines, and queries logs with SQLite. | You need to watch live logs or investigate several log files together in different formats. |
+| [DuckDB](https://duckdb.org/docs/current/data/json/overview) | An embedded analytical database that uses SQL to query JSON and NDJSON, automatically infer schemas, and read many files at once. | You need joins, complex aggregations, or analysis of very large datasets, or want to combine JSON with other data formats. |
+
+**Limitations:** jsonlpeek reads files or piped input as a snapshot and does not follow live logs. Its commands collect the parsed records in memory, and HTML reports embed the first 10,000 records by default (`--max-rows` changes this). The other tools can also be used alongside it: `jsonlpeek query ... --format jsonl` pipes cleanly into jq or another jsonlpeek command.
+
+## HTML report
+
+![Offline HTML report generated from examples/app-logs.jsonl, showing summary cards, a timeline, severity breakdown, and searchable records](docs/assets/html-report.png)
+
+---
+
 ## Install
 
-Requires Python 3.9+.
+Requires Python 3.9+ and no additional runtime packages. jsonlpeek is not on PyPI yet; install the released version directly from GitHub.
+
+**From Git** (requires Git):
 
 ```sh
-pip install -e .
+pip install git+https://github.com/hectorsilvarod/jsonlpeek@v0.1.0
 ```
 
-Or run straight from a clone with no install at all:
+**From the release wheel** (no Git required):
+
+```sh
+pip install https://github.com/hectorsilvarod/jsonlpeek/releases/download/v0.1.0/jsonlpeek-0.1.0-py3-none-any.whl
+```
+
+You can also download the `.whl` file from the [v0.1.0 release](https://github.com/hectorsilvarod/jsonlpeek/releases/tag/v0.1.0) and run `pip install ./jsonlpeek-0.1.0-py3-none-any.whl`. A virtual environment is recommended for pip installs.
+
+**Without installing anything**, download or clone the repository and run it from the project folder:
 
 ```sh
 PYTHONPATH=src python3 -m jsonlpeek --help
 ```
+
+On Windows PowerShell, set the variable first: `$env:PYTHONPATH = "src"; python -m jsonlpeek --help`.
+
+For local development from a clone, use `pip install -e .`.
 
 ---
 
