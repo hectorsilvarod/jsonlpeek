@@ -1,0 +1,5 @@
+{"id":"task-001","model":"baseline-v1","outcome":"pass","latency_ms":840,"tokens":620,"score":1.0}
+{"id":"task-002","model":"baseline-v1","outcome":"fail","latency_ms":1420,"tokens":980,"score":0.0}
+{"id":"task-003","model":"baseline-v1","outcome":"pass","latency_ms":690,"tokens":510,"score":1.0}
+{"id":"task-004","model":"baseline-v1","outcome":"fail","latency_ms":1890,"tokens":1240,"score":0.25}
+{"id":"task-005","model":"baseline-v1","outcome":"pass","latency_ms":910,"tokens":700,"score":1.0}

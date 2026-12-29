@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jsonlpeek"
+version = "0.1.0"
+description = "Zero-dependency CLI to inspect, query, diff, and export JSONL/NDJSON logs to self-contained interactive HTML reports."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+authors = [
+    { name = "hectorsilvarod" }
+]
+keywords = ["jsonl", "ndjson", "logs", "cli", "html", "viewer", "diff", "schema", "zero-dependency"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Debuggers",
+    "Topic :: System :: Logging",
+    "Topic :: Text Processing",
+]
+dependencies = []
+
+[project.scripts]
+jsonlpeek = "jsonlpeek.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

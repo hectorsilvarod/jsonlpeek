@@ -1,0 +1,6 @@
+{"id":"task-001","model":"candidate-v2","outcome":"pass","latency_ms":610,"tokens":540,"score":1.0,"cache_hit":true}
+{"id":"task-002","model":"candidate-v2","outcome":"pass","latency_ms":990,"tokens":810,"score":1.0,"cache_hit":false}
+{"id":"task-003","model":"candidate-v2","outcome":"pass","latency_ms":520,"tokens":470,"score":1.0,"cache_hit":true}
+{"id":"task-004","model":"candidate-v2","outcome":"fail","latency_ms":1510,"tokens":1090,"score":0.5,"cache_hit":false}
+{"id":"task-005","model":"candidate-v2","outcome":"pass","latency_ms":730,"tokens":640,"score":1.0,"cache_hit":true}
+{"id":"task-006","model":"candidate-v2","outcome":"pass","latency_ms":480,"tokens":430,"score":1.0,"cache_hit":true}

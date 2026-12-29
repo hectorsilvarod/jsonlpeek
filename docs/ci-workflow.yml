@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run unit tests (zero dependencies)
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
+
+      - name: Smoke-test CLI commands on example data
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m jsonlpeek stats examples/app-logs.jsonl
+          python -m jsonlpeek query examples/app-logs.jsonl --where "level=error" --format table
+          python -m jsonlpeek diff examples/eval-baseline.jsonl examples/eval-candidate.jsonl --key id
+          python -m jsonlpeek html examples/app-logs.jsonl -o /tmp/app-logs.html
+          test -s /tmp/app-logs.html
+
+      - name: Upload sample HTML report artifact
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sample-jsonlpeek-report
+          path: /tmp/app-logs.html
